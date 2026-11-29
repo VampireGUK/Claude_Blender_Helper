@@ -1,0 +1,14 @@
+{
+  "name": "claude-blender-helper",
+  "owner": {
+    "name": "Low-Key Lemon Games™",
+    "url": "https://github.com/VampireGUK"
+  },
+  "plugins": [
+    {
+      "name": "blender-work",
+      "source": "./",
+      "description": "Brief, approved references, prototype, judge at 8/10, user review: a fixed, enforced process for Blender work with the Blender MCP."
+    }
+  ]
+}
