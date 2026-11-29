@@ -82,13 +82,29 @@ while Blender is open with its add-on's server started; headless build scripts d
 
 ## Step 3: the prototype (builder rounds)
 
-1. **PBR surfaces are always encouraged** (Poly Haven or the project's own source): show the download list with sizes,
+1. **Choose the build method by the kind of thing**, and write it in the brief (Build method). Building from code is
+   strong at hard-surface work and weak at anything sculpted: in practice, machines and rooms built from code reach 8,
+   while faces, bodies, creatures and flesh built from primitives stall around 4 to 5.5 however many rounds run.
+   - **Hard-surface** (machines, vehicles, rooms, fittings, props with flat or turned parts): build from code, as below.
+   - **Organic** (people, faces, hands, creatures, flesh, plants, rocks, cloth): don't build anatomy from primitives.
+     Start from a form that already has it, then shape, cut and texture it in code:
+     - a **freely licensed base mesh**: Blender's own Human Base Meshes (CC0, a free download from blender.org),
+       MakeHuman exports (CC0), Poly Haven models, or another CC0 or CC BY mesh; record its source and licence in the
+       brief like a reference;
+     - **sculpt-style techniques in code**: voxel remesh and smoothing to fuse parts into one form, displacement and
+       noise for skin, folds and torn edges, shrinkwrap onto a traced outline, and detail **baked to normal maps** from
+       a dense mesh rather than modelled into the game mesh;
+     - **AI generation** (the Blender MCP's `generate_3d`, or a service such as Meshy) **only if the project's rules
+       allow it**, from the project's own prompt or concept image (never someone else's picture), then cleaned up
+       (remesh, re-UV, rename to the names the code expects); record the tool, plan and licence in the brief.
+   - Mixed pieces (a machine with hoses, a body in clothes): each part by its own method.
+2. **PBR surfaces are always encouraged** (Poly Haven or the project's own source): show the download list with sizes,
    wait for the user's OK, then credit each where the project's rules say. Lay them under or into the project's own
-   look and colours.
-2. **Round 1 by hand** in the live Blender (`execute_blender_code` and `look`), to find the shape. Then write or update
+   look and colours. For organic surfaces, realism comes mostly from the texture and normal map, not the polygons.
+3. **Round 1 by hand** in the live Blender (`execute_blender_code` and `look`), to find the shape. Then write or update
    the batch's parametric build script (the master copy, run headless) from what was found, and use the script for the
    later rounds. AIs default to a headless script; a hand-built first round finds better shapes.
-3. Design rules:
+4. Design rules:
    - **Rounded bodywork** for vehicles and machines: lofted rounded sections, rounded boxes, tubes; not plain boxes.
    - **Attachments visibly mounted**: anything attached (a plough, an arm, a tank, a lamp) shows how it is held on:
      brackets, a frame, pins, rams, chains, bolts.
@@ -97,23 +113,41 @@ while Blender is open with its add-on's server started; headless build scripts d
    - **Characters traced, not judged by eye**: measure the approved CC0 photo, render ours orthographic front-on at
      the same scale, put the outlines side by side and fix the differences before anything else. Show the user images
      at each step and pause for their yes or no instead of running rounds unseen.
-4. Render each round to `<art folder>/<Batch>/renders/round<N>_<piece>_<view>.png` (EEVEE is fine), at least:
+5. Render each round to `<art folder>/<Batch>/renders/round<N>_<piece>_<view>.png` (EEVEE is fine), at least:
    - **the main view**: the project's camera (from its rules), at real scale, on a floor or setting like the
      project's;
    - **beside the scale figure** the project's rules name (a 1.8 m figure if none) for size;
    - **close three-quarter** (front and back), and a close view of each must-have (joints, mounts, faces, hands);
    - for several looks or pieces: one line-up so the differences show.
+6. **Compare with the references, every round.** For each piece, render it from the same angle and at the same scale
+   as its closest approved reference, and put them side by side (reference left, ours right, one pair a row):
+   `python -I "<skill folder>/contact_sheet.py" --cols 2 <renders>/round<N>_compare.png <ref> <render> [<ref> <render> ...]`
+   Look at it yourself before the judge does, and fix what's plainly off (proportions, missing parts). For people and
+   anything with real proportions, also overlay the outlines at the same scale (the trace). Same-scale comparison finds
+   faults that judging by eye misses for rounds on end.
+
+### Loop discipline
+- **At least three rounds** before the user sees anything, unless a round scores 8 or more sooner. One round is never
+  shown as finished.
+- Each round fixes the judge's **top three faults** first (more only if they're small), and says in the Rounds log
+  which faults it fixed.
+- The next round's judge gets that list of faults to **recheck** (the faults only, never the scores), so a fault
+  can't quietly come back.
+- Two rounds in a row with less than half a point gained on a piece means the method isn't working: change the build
+  method (step 3.1) rather than polish further, and say so to the user.
 
 ## Step 4: the judge
 
 1. After every round, hand the renders to the plugin's **blender-judge** agent (Agent tool; its subagent type is
-   listed as `blender-work:blender-judge` or `blender-judge`). Give it only paths: the project's rules file, the
-   brief, the approved reference images (by number) and this round's renders. Never the code, the builder's own
+   listed as `blender-work:blender-judge` or `blender-judge`). Give it only paths: the project's rules file (which
+   lists the judge's calibration anchors, if any), the brief, the approved reference images (by number), this round's
+   renders including the compare sheet, and the previous round's faults to recheck. Never the code, the builder's own
    opinion or earlier scores; it judges what it sees. (If the agent isn't listed, use a general-purpose agent on the
    strongest model, give it this plugin's `agents/blender-judge.md` to follow, and tell it to use only Read and Glob.)
 2. It scores with [judge-rubric.md](judge-rubric.md) and returns the scores, the overall score and the faults,
    ranked. Log them in the brief's Rounds log (round, date, how it was built, scores, overall, top faults).
-3. **Below 8/10: go round again** (step 3) with the judge's faults, biggest first. **8/10 or above: step 5.**
+3. **Below 8/10: go round again** (step 3, with the loop discipline) with the judge's faults, biggest first.
+   **8/10 or above: step 5.**
 4. **After 5 judged rounds still below 8**, stop and show the user the best round's renders with its scores and the
    judge's remaining faults, and let them decide (go on, change the brief, or accept).
 

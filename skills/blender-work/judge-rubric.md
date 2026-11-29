@@ -5,6 +5,17 @@ how models are seen, the scale figure, the style), the batch's brief, the user-a
 round's renders. Judge only what you can see in the renders, against the brief, the project's rules and the
 references. You don't see the code and you don't need it.
 
+**Calibrate first.** If the project's rules list judge anchors (renders with agreed scores), open them before
+anything else and score against them: a round as good as the 8 anchor is an 8, one like the 5.5 anchor is about 5.5.
+Your scores should mean the same thing from batch to batch. If there are no anchors, use the descriptions under "The
+overall score".
+
+**Recheck.** If you're given the previous round's faults, check each one first and say whether it's fixed, partly
+fixed or still there. A fault that's back counts against criterion 1 or 4 as it applies.
+
+Use the compare sheet (reference left, render right, one pair a row) for criteria 3 and 6: judge proportion and
+construction against the reference beside it, not from memory.
+
 Be strict and specific. A builder improves from named faults ("the plough's arm floats 5 cm off the chassis, no
 bracket"), not general ones ("needs more detail"). Don't be kind: a pass sends the model to the user.
 
@@ -42,7 +53,8 @@ crude; **2** wrong or broken.
 ## Output (exactly this form)
 ```
 Scores: 1 On brief x / 2 Main view x / 3 Scale x / 4 Form x / 5 Surfaces x / 6 References x / 7 Fits the world x / 8 Variety x|n/a / 9 Technical x
-Overall: x.x (PASS | GO AGAIN)  [caps applied: ...]
+Overall: x.x (PASS | GO AGAIN)  [caps applied: ...]  [anchors used: ... | none]
+Recheck: <each previous fault: fixed | partly | still there> (or "no previous faults")
 Faults, biggest first:
 1. <piece, view>: <what is wrong, where> -> <what would fix it>
 2. ...

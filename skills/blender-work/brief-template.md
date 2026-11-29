@@ -32,6 +32,11 @@ Per piece: the things the judge checks are there.
 Names, pivots, UV layouts, shape keys, poses, sizes the project relies on.
 - 
 
+## Build method
+Per piece: hard-surface from code, or organic from a base mesh / sculpt-style techniques / AI generation (only if the
+project's rules allow it). Name any base mesh or generator with its source, plan and licence.
+- 
+
 ## Target concept
 Per piece: what it must read as from the main view, what it shows close up, how the looks differ.
 - 
@@ -50,10 +55,11 @@ Anything piece-specific the rubric's nine criteria don't already cover.
 
 ## Rounds log
 Judge's scores: 1 On brief / 2 Main view / 3 Scale / 4 Form / 5 Surfaces / 6 References / 7 Fits the world /
-8 Variety / 9 Technical, then the overall (pass at 8). The user's notes count above the judge's.
+8 Variety / 9 Technical, then the overall (pass at 8). The user's notes count above the judge's. At least three rounds
+before the user sees it, unless one scores 8 sooner; each round fixes the judge's top three faults.
 
-| Round | Date | Built | Scores 1-9 | Overall | Judge's top faults | User |
-|---|---|---|---|---|---|---|
+| Round | Date | Built | Faults fixed | Scores 1-9 | Overall | Judge's top faults | User |
+|---|---|---|---|---|---|---|---|
 
 ## Left as later polish
 - 

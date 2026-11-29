@@ -23,6 +23,16 @@ be made, not about the code.
 ## Surfaces and credits
 - Where PBR textures come from, how they're fetched, where they're credited:
 
+## Generated models
+- Are AI-generated meshes allowed (the Blender MCP's generate_3d, Meshy and the like), and for what? From whose
+  prompts or images, on which plan, and how are they credited:
+
+## Judge anchors
+Two or three renders the user agrees are a known score, so the judge's scores mean the same from batch to batch.
+Ideally one that passed (8) and one that didn't (about 5). Paths from the project folder.
+| Score | Render | What it is |
+|---|---|---|
+
 ## Model and working style
 - Which Claude model runs Blender batches:
 - How the user likes to work (questions, how much detail, when to pause):

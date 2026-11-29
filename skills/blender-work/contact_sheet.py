@@ -2,10 +2,13 @@
 
 Part of Claude Blender Helper by Low-Key Lemon Games™ (MIT licence).
 
-    python -I <skill folder>/contact_sheet.py <out.png> <image> [<image> ...]
+    python -I <skill folder>/contact_sheet.py [--cols N] <out.png> <image> [<image> ...]
+
+--cols 2 with images given as reference, render, reference, render ... makes the round's compare sheet (reference
+left, ours right, one pair a row; blender-work step 3).
 
 Each image is fitted into a tile with its number (1, 2, 3 ... in the order given) and file name under it, four tiles
-a row. The numbers are the ones in the brief's References table. Run it with -I, from the project folder: the images
+a row by default. The numbers are the ones in the brief's References table. Run it with -I, from the project folder: the images
 are downloads, so nothing is run from their folder.
 """
 import math, os, sys
@@ -14,11 +17,11 @@ from PIL import Image, ImageDraw, ImageFont
 TILE, LABEL, PAD, COLS = 360, 34, 12, 4
 
 
-def main(out, paths):
+def main(out, paths, cols_max=COLS):
     paths = [p for p in paths if os.path.abspath(p) != os.path.abspath(out)]
     if not paths:
         sys.exit("no images given")
-    cols = min(COLS, len(paths))
+    cols = min(cols_max, len(paths))
     rows = math.ceil(len(paths) / cols)
     sheet = Image.new("RGB", (cols * (TILE + PAD) + PAD, rows * (TILE + LABEL + PAD) + PAD), (24, 24, 26))
     draw = ImageDraw.Draw(sheet)
@@ -43,6 +46,11 @@ def main(out, paths):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3:
+    args = sys.argv[1:]
+    cols = COLS
+    if args[:1] == ["--cols"] and len(args) > 1:
+        cols = max(1, int(args[1]))
+        args = args[2:]
+    if len(args) < 2:
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2:])
+    main(args[0], args[1:], cols)
