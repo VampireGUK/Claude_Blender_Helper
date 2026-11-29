@@ -3,6 +3,10 @@
 What changed in Claude Blender Helper, newest first. Each commit bumps the last number of the version
 (`.claude-plugin/plugin.json`, by `tools/git-hooks/pre-commit`); a new minor or major is set by hand.
 
+## 1.1.1 (29 Nov 2026)
+- The marketplace listing names the developer (Low-Key Lemon Games™), with the homepage, licence and category, so
+  the plugin manager doesn't show "Unknown developer".
+
 ## 1.1.0 (29 Nov 2026)
 - The build method is chosen by the kind of thing: hard-surface from code; organic (people, faces, creatures, flesh)
   from a CC0 base mesh, sculpt-style methods (voxel remesh, displacement, baked normal maps) or, if the project's rules

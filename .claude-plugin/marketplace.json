@@ -8,7 +8,16 @@
     {
       "name": "blender-work",
       "source": "./",
-      "description": "Brief, approved references, prototype, judge at 8/10, user review: a fixed, enforced process for Blender work with the Blender MCP."
+      "description": "Brief, approved references, prototype, judge at 8/10, user review: a fixed, enforced process for Blender work with the Blender MCP.",
+      "author": {
+        "name": "Low-Key Lemon Games™",
+        "url": "https://github.com/VampireGUK"
+      },
+      "homepage": "https://github.com/VampireGUK/Claude_Blender_Helper",
+      "repository": "https://github.com/VampireGUK/Claude_Blender_Helper",
+      "license": "MIT",
+      "category": "design",
+      "keywords": ["blender", "3d", "modelling", "art-direction", "review"]
     }
   ]
 }
