@@ -45,6 +45,7 @@ Or for a whole project, in its `.claude/settings.json`:
   "enabledPlugins": { "blender-work@claude-blender-helper": true }
 }
 ```
+That only declares it: each person still installs it once (the `/plugin` commands above, or in the Claude desktop app the **+** by the prompt box, then **Plugins**). Add `"autoUpdate": true` beside `"source"` to pull new versions automatically.
 Needs Python on the PATH as `python` (the hook and the contact sheet), and Pillow for the contact sheet.
 
 ## Set up a project

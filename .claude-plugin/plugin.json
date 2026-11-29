@@ -1,6 +1,5 @@
 {
   "name": "blender-work",
-  "version": "1.0.0",
   "description": "A fixed process for Blender work with the Blender MCP: a brief, reference images the user approves, prototypes, an independent judge that must score 8/10, then the user's review. A hook refuses Blender changes until the references are approved.",
   "author": {
     "name": "Low-Key Lemon Games™",
