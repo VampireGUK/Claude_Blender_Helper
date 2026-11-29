@@ -68,6 +68,12 @@ brief's path into `.claude/blender-batch/<session id>.txt`. The hook checks both
 changes something. `**References:** waived by the user, <reason>` is for when you say to skip references (a
 re-export, a small fix).
 
+## Versions
+Each commit is a new version (`version` in `.claude-plugin/plugin.json`), so installed copies pick up every change.
+What changed is in [CHANGELOG.md](CHANGELOG.md). Working on the plugin? Turn on the version hook once per clone:
+`git config core.hooksPath tools/git-hooks`. It bumps the last number on every commit; set a new minor or major by
+hand.
+
 ## Who made it
 Made by **Low-Key Lemon Games™**, a one-person studio, with AI assistance. Built for our own game work and shared in case it helps
 others.

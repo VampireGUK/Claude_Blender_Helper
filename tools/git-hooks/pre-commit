@@ -1,0 +1,20 @@
+#!/bin/sh
+# Bumps the patch number of the plugin's version in .claude-plugin/plugin.json on every commit (1.1.0 -> 1.1.1 ...)
+# and stages the file, so each commit is a new version and reaches installed copies (Claude Code only updates a
+# plugin when its version changes). To start a new minor or major version, set it by hand in plugin.json: if the
+# staged version already differs from the last commit's, the hook leaves it alone.
+# Turned on once per clone: git config core.hooksPath tools/git-hooks
+f=".claude-plugin/plugin.json"
+[ -f "$f" ] || exit 0
+cur=$(sed -n 's/.*"version": *"\([0-9.]*\)".*/\1/p' "$f")
+[ -n "$cur" ] || exit 0
+last=$(git show "HEAD:$f" 2>/dev/null | sed -n 's/.*"version": *"\([0-9.]*\)".*/\1/p')
+if [ "$cur" != "$last" ]; then
+  echo "Version: $cur (set by hand)"
+  exit 0
+fi
+new="${cur%.*}.$(( ${cur##*.} + 1 ))"
+sed -i "s/\"version\": *\"$cur\"/\"version\": \"$new\"/" "$f"
+git add "$f"
+echo "Version: $new"
+exit 0
